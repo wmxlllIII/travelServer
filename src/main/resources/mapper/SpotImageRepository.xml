@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shenyang.travleserver.module.user.repository.SpotRepository">
+
+    <select id="selectBySpotIds" resultType="com.shenyang.travleserver.module.user.entity.SpotImage">
+        SELECT *
+        FROM spot_image
+        WHERE spot_id IN
+        <foreach item='id' collection='spotIds' open='(' separator=',' close=')'>
+            #{id}
+        </foreach>
+    </select>
+
+</mapper>
